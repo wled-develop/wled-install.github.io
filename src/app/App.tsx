@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppFooter, AppHeader, pick, RainbowTitle, type Lang } from '../shared';
+import { AppFooter, AppHeader, HelpIcon, type Lang, pick, RainbowTitle } from '../shared';
 import type { Chip } from '../core/firmware/espImage';
 import { Expert } from './components/Expert';
 import { Guided, GUIDED_START, type GuidedState } from './components/Guided';
@@ -53,6 +53,7 @@ export function App() {
         site={site}
         actions={
           <button type="button" className="btn btn-sm btn-outline-secondary" onClick={openHelp}>
+            <HelpIcon />
             {t('app.help')}
           </button>
         }
