@@ -49,3 +49,14 @@ export function fmtDate(d: string | null | undefined, lang: string): string {
   const [y, m, day] = d.slice(0, 10).split('-');
   return lang === 'de' ? `${day}.${m}.${y}` : `${y}-${m}-${day}`;
 }
+
+/** source repository of the firmware, linked at the exact tag or commit it was built from (catalog data, hard rule 4) */
+export function sourceOf(fw: Firmware): { repo: string; ref: string; url: string } {
+  const repo = fw.info.repo ?? fw.line.repo;
+  const gitRef = fw.info.tag ?? fw.info.commit ?? null;
+  return {
+    repo,
+    ref: fw.info.tag ?? fw.info.commit?.slice(0, 7) ?? fw.release.version,
+    url: `https://github.com/${repo}${gitRef ? `/tree/${gitRef}` : ''}`,
+  };
+}

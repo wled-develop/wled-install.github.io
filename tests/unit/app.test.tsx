@@ -4,11 +4,11 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { App, initialGuided } from '../../src/app/App';
 import { matchingAbc } from '../../src/app/components/DetectBox';
 import { searchText } from '../../src/app/components/Expert';
-import { firmwares, genericForChip } from '../../src/app/data';
+import { firmwares, genericForChip, sourceOf } from '../../src/app/data';
 import { normalizeChipName, parseFlashSize } from '../../src/app/detect';
 import de from '../../src/app/locales/de.json';
 import en from '../../src/app/locales/en.json';
-import { site } from '../../src/app/site';
+import { legalTexts, site } from '../../src/app/site';
 import { usbSupport } from '../../src/app/support';
 import { buildManifest } from '../../src/core/firmware/manifest';
 import { initI18n } from '../../src/shared';
@@ -121,11 +121,60 @@ describe('install page', () => {
     expect(screen.getByText('Kein Gerät in der Liste beim Verbinden')).toBeInTheDocument();
   });
 
+  it('source warning names the source of the shown firmware from the catalog (docs/rechtstexte-pruefung.md 4.4)', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /ABC! WLED Controller V43/ }));
+    const warning = screen.getByTestId('source-warning');
+    expect(warning).toHaveTextContent(
+      /^Achtung: Diese Software wurde automatisch aus dem Open-Source-Projekt wled\/WLED \(16\.0\.1\) gebaut/,
+    );
+    expect(within(warning).getByRole('link', { name: 'wled/WLED' })).toHaveAttribute('href', 'https://github.com/wled/WLED');
+    expect(document.body.textContent).not.toContain('{{source}}');
+    expect(document.body.textContent).not.toContain('Aircoookie');
+  });
+
   it('German and English texts have the same keys', () => {
     const keys = (o: unknown, p = ''): string[] =>
       o && typeof o === 'object' && !Array.isArray(o) ? Object.entries(o).flatMap(([k, v]) => keys(v, `${p}${k}.`)) : [p];
     expect(keys(JSON.parse(readFileSync('src/app/locales/de.json', 'utf8')))).toEqual(
       keys(JSON.parse(readFileSync('src/app/locales/en.json', 'utf8'))),
     );
+  });
+});
+
+describe('legal texts', () => {
+  const fw = firmwares[0]!;
+  it('links the exact tag or commit a firmware was built from, else the repository', () => {
+    const at = (info: Partial<typeof fw.info>) =>
+      sourceOf({ ...fw, info: { ...fw.info, repo: 'wled/WLED', tag: null, commit: null, ...info } });
+    expect(at({ tag: 'v16.0.1' })).toEqual({ repo: 'wled/WLED', ref: 'v16.0.1', url: 'https://github.com/wled/WLED/tree/v16.0.1' });
+    expect(at({ commit: '0123456789abcdef' })).toEqual({
+      repo: 'wled/WLED',
+      ref: '0123456',
+      url: 'https://github.com/wled/WLED/tree/0123456789abcdef',
+    });
+    expect(at({})).toEqual({ repo: 'wled/WLED', ref: fw.release.version, url: 'https://github.com/wled/WLED' });
+    expect(sourceOf({ ...fw, info: { ...fw.info, repo: null } }).repo).toBe(fw.line.repo);
+  });
+
+  it('every language has exactly one source placeholder', () => {
+    for (const text of Object.values(legalTexts.sourceWarning)) expect(text.split('{{source}}')).toHaveLength(2);
+  });
+
+  it('disclaimer keeps mandatory liability and names the WLED license (rechtstexte-pruefung.md 4.2)', () => {
+    expect(legalTexts.disclaimer.de).toContain('Produkthaftungsgesetz');
+    expect(legalTexts.disclaimer.en).toContain('To the extent permitted by applicable law');
+    for (const text of Object.values(legalTexts.disclaimer)) expect(text).toContain('EUPL-1.2');
+  });
+
+  it('privacy policy names this site and the USB sentence (rechtstexte-pruefung.md 5.3)', () => {
+    render(<App />);
+    const html = document.querySelector('footer')!.innerHTML;
+    expect(html).toContain('Diese Seite (wled-install.github.io)');
+    expect(html).toContain('Web Serial');
+  });
+
+  it('no legal text refers to the repealed TMG any more', () => {
+    expect(readFileSync('src/app/legal.json', 'utf8')).not.toMatch(/\bTMG\b/);
   });
 });
