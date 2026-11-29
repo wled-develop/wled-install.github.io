@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { pick, type Lang } from '../../shared';
 import { buildManifest } from '../../core/firmware/manifest';
 import type { Firmware } from '../../core/firmwareIndex';
-import { fmtDate, variantName } from '../data';
+import { fmtDate, sourceOf, variantName } from '../data';
+import { legalTexts } from '../site';
 import { downloadZip } from '../download';
 import type { UsbSupport } from '../support';
 import { BrowserNote } from './BrowserNote';
@@ -36,6 +37,7 @@ export function InstallPanel({ fw, support, onHelp, highlight }: InstallPanelPro
   useEffect(() => () => URL.revokeObjectURL(manifestUrl), [manifestUrl]);
 
   const canInstall = support !== 'none' && (!risky || confirmed);
+  const [warnBefore, warnAfter] = pick(legalTexts.sourceWarning, lang).split('{{source}}');
   return (
     <section className={`card${highlight || fw.recommended ? ' border-primary' : ''}`} aria-label={t('app.install')}>
       <div className="card-body d-grid gap-3">
@@ -66,13 +68,18 @@ export function InstallPanel({ fw, support, onHelp, highlight }: InstallPanelPro
           )}
           <dt className="col-4 col-sm-3 text-body-secondary fw-normal">{t('app.source')}</dt>
           <dd className="col-8 col-sm-9 mb-1">
-            <a href={`https://github.com/${fw.info.repo ?? fw.line.repo}`}>{fw.info.repo ?? fw.line.repo}</a>
+            <SourceLink fw={fw} />
           </dd>
           <dt className="col-4 col-sm-3 text-body-secondary fw-normal">{t('app.chip')}</dt>
           <dd className="col-8 col-sm-9 mb-0">
             {fw.info.chip}, {t('app.flash', { size: fw.info.flash.size_mb })}
           </dd>
         </dl>
+        <p className="small text-body-secondary mb-0" data-testid="source-warning">
+          {warnBefore}
+          <SourceLink fw={fw} />
+          {warnAfter}
+        </p>
         <BrowserNote support={support} />
         {risky && (
           <div className="form-check">
@@ -143,6 +150,15 @@ export function InstallPanel({ fw, support, onHelp, highlight }: InstallPanelPro
         </details>
       </div>
     </section>
+  );
+}
+
+function SourceLink({ fw }: { fw: Firmware }) {
+  const s = sourceOf(fw);
+  return (
+    <>
+      <a href={s.url}>{s.repo}</a> ({s.ref})
+    </>
   );
 }
 
