@@ -5,7 +5,7 @@ export const site: SiteConfig = {
   tool: 'install',
   title: { de: 'WLED Software Installation', en: 'WLED Software Installation' },
   languages: ['de', 'en'],
-  legal: { privacy: legal.privacy },
+  legal: { webSerial: true },
   counter: true,
 };
 

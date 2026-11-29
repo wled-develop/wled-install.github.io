@@ -161,6 +161,19 @@ describe('legal texts', () => {
     for (const text of Object.values(legalTexts.sourceWarning)) expect(text.split('{{source}}')).toHaveLength(2);
   });
 
+  it('disclaimer keeps mandatory liability and names the WLED license (rechtstexte-pruefung.md 4.2)', () => {
+    expect(legalTexts.disclaimer.de).toContain('Produkthaftungsgesetz');
+    expect(legalTexts.disclaimer.en).toContain('To the extent permitted by applicable law');
+    for (const text of Object.values(legalTexts.disclaimer)) expect(text).toContain('EUPL-1.2');
+  });
+
+  it('privacy policy names this site and the USB sentence (rechtstexte-pruefung.md 5.3)', () => {
+    render(<App />);
+    const html = document.querySelector('footer')!.innerHTML;
+    expect(html).toContain('Diese Seite (wled-install.github.io)');
+    expect(html).toContain('Web Serial');
+  });
+
   it('no legal text refers to the repealed TMG any more', () => {
     expect(readFileSync('src/app/legal.json', 'utf8')).not.toMatch(/\bTMG\b/);
   });
