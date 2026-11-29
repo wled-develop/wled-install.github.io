@@ -23,9 +23,12 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      # same placeholders as ci.yml: the tests request the firmware parts (TODO 21)
+      - run: npm run stub-firmware
       - run: npm run e2e:update:ci
         env:
           E2E_UPDATE: '1'
+          FIRMWARE_DIR: .firmware-out/stub
       - uses: actions/upload-artifact@v4
         with:
           name: linux-screenshots
