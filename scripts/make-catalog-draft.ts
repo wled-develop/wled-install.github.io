@@ -79,7 +79,7 @@ const lines: Catalog['lines'] = [
   },
   {
     id: 'troy',
-    name: { de: 'MoonModules für ESP32-P4', en: 'MoonModules for ESP32-P4' },
+    name: { de: 'Troys Fork für ESP32-P4', en: "Troy's fork for ESP32-P4" },
     kind: 'fork',
     repo: 'troyhacks/WLED',
     description: { de: 'Experimenteller Fork für den neuen ESP32-P4.', en: 'Experimental fork for the new ESP32-P4.' },
