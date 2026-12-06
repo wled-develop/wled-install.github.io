@@ -84,8 +84,8 @@ export function App() {
         </div>
         <details className="mt-5 small">
           <summary className="text-body-secondary">{t('app.disclaimerTitle')}</summary>
-          <p className="mt-2" dangerouslySetInnerHTML={{ __html: pick(legalTexts.sourceWarning, lang) }} />
-          <p dangerouslySetInnerHTML={{ __html: pick(legalTexts.disclaimer, lang) }} />
+          {/* the source warning sits in every install panel with the source of that firmware (docs/rechtstexte-pruefung.md 4.4) */}
+          <p className="mt-2" dangerouslySetInnerHTML={{ __html: pick(legalTexts.disclaimer, lang) }} />
         </details>
       </main>
       <AppFooter

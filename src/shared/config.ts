@@ -11,9 +11,13 @@ export interface SiteConfig {
   /** coloured page title, e.g. "WLED Software Installation" (G-35) */
   title: LocalizedText;
   languages: readonly Lang[];
-  /** HTML fragments, kept verbatim from the legacy site (hard rule 3); rendered as trusted static content */
-  legal: { imprint: LocalizedText; privacy: LocalizedText };
-  /** count one visit per browser (G-23); always off in dev, tests and automated browsers */
+  /**
+   * Site-specific parts of the shared legal texts (src/shared/legal, hard rule 3). webSerial adds the
+   * sentence on USB flashing and Wi-Fi setup; privacyAddendum is trusted static HTML (Compile);
+   * storageChoices replaces "a language or appearance (light/dark)" in the storage sentence (approved wording only).
+   */
+  legal: { webSerial?: boolean; privacyAddendum?: LocalizedText; storageChoices?: LocalizedText };
+  /** count one request per visit (G-23, see counter.ts); always off in dev, tests and automated browsers */
   counter: boolean;
 }
 
