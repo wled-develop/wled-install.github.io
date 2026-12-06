@@ -45,7 +45,9 @@ test('firmware parts, license PDF and carousel are served below the base path', 
     expect(r.ok(), part.path).toBe(true);
   }
   expect((await page.request.get(`${BASE}WLED_Software_Lizenzen.pdf`)).ok()).toBe(true);
-  expect((await page.request.get(`${BASE}oldmethod.html`)).ok()).toBe(true);
+  const old = await page.request.get(`${BASE}oldmethod.html`);
+  expect(old.ok()).toBe(true);
+  expect(await old.text(), 'previews are not counted (G-39)').not.toContain('__wledVisitCounted');
   await page.waitForLoadState('networkidle');
   expect(w.outside, 'Anfragen außerhalb des Basispfads').toEqual([]);
   expect(w.failed, 'fehlgeschlagene Anfragen').toEqual([]);
