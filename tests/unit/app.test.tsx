@@ -8,7 +8,7 @@ import { firmwares, genericForChip, sourceOf } from '../../src/app/data';
 import { normalizeChipName, parseFlashSize } from '../../src/app/detect';
 import de from '../../src/app/locales/de.json';
 import en from '../../src/app/locales/en.json';
-import { legalTexts, site } from '../../src/app/site';
+import { disclaimerHtml, legalTexts, site } from '../../src/app/site';
 import { usbSupport } from '../../src/app/support';
 import { buildManifest } from '../../src/core/firmware/manifest';
 import { initI18n } from '../../src/shared';
@@ -159,6 +159,16 @@ describe('legal texts', () => {
 
   it('every language has exactly one source placeholder', () => {
     for (const text of Object.values(legalTexts.sourceWarning)) expect(text.split('{{source}}')).toHaveLength(2);
+  });
+
+  it('opens the links of the disclaimer in a new tab without changing the approved text', () => {
+    for (const lang of ['de', 'en'] as const) {
+      const html = disclaimerHtml(lang);
+      const links = html.match(/<a [^>]*>/g) ?? [];
+      expect(links.length).toBeGreaterThan(0);
+      for (const a of links) expect(a).toContain('target="_blank" rel="noopener"');
+      expect(html.replaceAll('target="_blank" rel="noopener" ', '')).toBe(legalTexts.disclaimer[lang]);
+    }
   });
 
   it('disclaimer keeps mandatory liability and names the WLED license (rechtstexte-pruefung.md 4.2)', () => {

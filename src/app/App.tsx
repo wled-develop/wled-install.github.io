@@ -7,7 +7,7 @@ import { Guided, GUIDED_START, type GuidedState } from './components/Guided';
 import { HelpDrawer } from './components/HelpDrawer';
 import { Versions } from './components/Versions';
 import { boardById, featuredBoards, OFFERED_CHIPS } from './data';
-import { legalTexts, site, titleColors } from './site';
+import { disclaimerHtml, site, titleColors } from './site';
 import { usbSupport } from './support';
 
 const TABS = ['guided', 'versions', 'expert'] as const;
@@ -85,7 +85,7 @@ export function App() {
         <details className="mt-5 small">
           <summary className="text-body-secondary">{t('app.disclaimerTitle')}</summary>
           {/* the source warning sits in every install panel with the source of that firmware (docs/rechtstexte-pruefung.md 4.4) */}
-          <p className="mt-2" dangerouslySetInnerHTML={{ __html: pick(legalTexts.disclaimer, lang) }} />
+          <p className="mt-2" dangerouslySetInnerHTML={{ __html: disclaimerHtml(lang) }} />
         </details>
       </main>
       <AppFooter
