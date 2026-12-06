@@ -4,6 +4,7 @@ import { join, normalize, resolve } from 'node:path';
 import type { Connect, Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { basePath, previewNoindex } from './src/shared/basePath';
+import { counterBootTag } from './src/shared/counterBoot';
 
 /** "/" in production, "/<repo>/" for previews (G-39, BASE_PATH from the deploy workflow). */
 const BASE = basePath(process.env.BASE_PATH);
@@ -43,7 +44,9 @@ function firmwarePlugin(): Plugin {
         fileName: 'oldmethod.html',
         source:
           '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>WLED Installer</title>' +
-          '<meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="./"></head>' +
+          '<meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="./">' +
+          counterBootTag(BASE) + // forwards at once, so the visit is counted here (G-23)
+          '</head>' +
           '<body><a href="./">WLED Installer</a></body></html>',
       });
     },

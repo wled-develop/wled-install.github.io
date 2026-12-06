@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import index from '../../data/firmware-index.json' with { type: 'json' };
+import { COUNTER_BOOT_SCRIPT } from '../../src/shared/counterBoot';
 
 const FIRMWARE_COUNT = Object.keys(index.firmwares).length;
 
@@ -78,6 +79,8 @@ test('all versions tab and expert list', async ({ page }) => {
 });
 
 test('oldmethod.html redirects to the start page (INS-14)', async ({ page }) => {
+  // forwards at once, so it counts the visit itself (G-23)
+  expect(await (await page.request.get('/oldmethod.html')).text()).toContain(COUNTER_BOOT_SCRIPT);
   await page.goto('/oldmethod.html');
   await expect(page).toHaveURL(/\/$|\/index\.html$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
