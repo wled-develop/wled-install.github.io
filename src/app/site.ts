@@ -1,4 +1,4 @@
-import type { SiteConfig } from '../shared';
+import { type Lang, pick, type SiteConfig } from '../shared';
 import legal from './legal.json';
 
 export const site: SiteConfig = {
@@ -38,3 +38,10 @@ export const titleColors = [
 ] as const;
 
 export const legalTexts = legal;
+
+/**
+ * Disclaimer as HTML for the page. Links open in a new tab so the settings on the page are not lost
+ * (owner 2026-12-06); added here and not in legal.json, so the approved wording and its hash stay unchanged.
+ */
+export const disclaimerHtml = (lang: Lang): string =>
+  pick(legalTexts.disclaimer, lang).replace(/<a (?![^>]*\starget=)/g, '<a target="_blank" rel="noopener" ');
