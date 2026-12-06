@@ -44,4 +44,4 @@ export const legalTexts = legal;
  * (owner 2026-12-06); added here and not in legal.json, so the approved wording and its hash stay unchanged.
  */
 export const disclaimerHtml = (lang: Lang): string =>
-  pick(legalTexts.disclaimer, lang).replace(/<a (?![^>]*\btarget=)/g, '<a target="_blank" rel="noopener" ');
+  pick(legalTexts.disclaimer, lang).replace(/<a (?![^>]*\starget=)/g, '<a target="_blank" rel="noopener" ');
