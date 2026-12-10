@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { validateCatalog, type Catalog } from '../../src/core/catalog';
 import { mergeCatalog, type FirmwareIndex } from '../../src/core/firmwareIndex';
@@ -53,6 +53,45 @@ describe('data/nightly.json', () => {
       'MoonModules/WLED-MM@mdev',
       'blazoncek/WLED@dev',
     ]);
+  });
+
+  it('every override file exists and its envs are exactly the builds envs that are not upstream ones', () => {
+    const r = validateNightly(JSON.parse(readFileSync('data/nightly.json', 'utf8')));
+    if (!r.ok) throw new Error(r.errors.join('\n'));
+    for (const b of [...r.value.builds, ...r.value.releases]) {
+      if (!b.override) continue;
+      expect(existsSync(b.override), b.override).toBe(true);
+      const own = [...readFileSync(b.override, 'utf8').matchAll(/^\[env:([^\]]+)\]/gm)].map((m) => m[1]);
+      for (const env of own)
+        expect(
+          b.envs.map((e) => e.env),
+          `${b.id}: ${env}`,
+        ).toContain(env);
+    }
+  });
+
+  it('builds the ABC! controllers V43 and V57 in the 16_x and main nightlies (INS-81)', () => {
+    const r = validateNightly(JSON.parse(readFileSync('data/nightly.json', 'utf8')));
+    if (!r.ok) throw new Error(r.errors.join('\n'));
+    for (const id of ['wled-16x', 'wled-main']) {
+      const b = r.value.builds.find((x) => x.id === id)!;
+      const boards = Object.fromEntries(b.envs.filter((e) => e.board).map((e) => [e.env, e.board]));
+      expect(boards, id).toEqual({ esp32dev_ETH_ABCV43_qio: 'v43', esp32dev_ETH_ABCV57_PSRAM2MB_8MB_qio: 'v57' });
+    }
+  });
+
+  it('board envs of the override files carry the board name of the catalog as WLED_PRODUCT_NAME', () => {
+    const r = validateNightly(JSON.parse(readFileSync('data/nightly.json', 'utf8')));
+    if (!r.ok) throw new Error(r.errors.join('\n'));
+    const names = new Map(catalog.boards.map((b) => [b.id, b.name]));
+    for (const b of r.value.builds) {
+      if (!b.override) continue;
+      const ini = readFileSync(b.override, 'utf8');
+      for (const e of b.envs.filter((x) => x.board)) {
+        const section = ini.split(/^\[/m).find((s) => s.startsWith(`env:${e.env}]`)) ?? '';
+        expect(section, `${b.id}: ${e.env}`).toContain(`'-D WLED_PRODUCT_NAME="${names.get(e.board!)}"'`);
+      }
+    }
   });
 });
 
