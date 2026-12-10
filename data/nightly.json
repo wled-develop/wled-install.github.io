@@ -98,6 +98,14 @@
           }
         },
         {
+          "env": "esp32dev_ETH_ABCV43_qio",
+          "board": "v43",
+          "label": {
+            "de": "WLED Controller V43, ESP32, 5–24 V, Ethernet, Audio Reactive (Mikrofon oder Line-In)",
+            "en": "WLED Controller V43, ESP32, 5-24V, Ethernet, Audio Reactive (Mic. or Line-In)"
+          }
+        },
+        {
           "env": "esp32dev_ETH_ABCV57_PSRAM2MB_8MB_qio",
           "board": "v57",
           "label": {
@@ -121,7 +129,7 @@
       "repo": "wled/WLED",
       "ref": "main",
       "npm": true,
-      "override": null,
+      "override": "nightly/wled-main.ini",
       "envs": [
         {
           "env": "nodemcuv2",
@@ -209,6 +217,22 @@
           "label": {
             "de": "ESP32 (4 MB Flash, Ethernet)",
             "en": "ESP32 (4MB Flash, Ethernet)"
+          }
+        },
+        {
+          "env": "esp32dev_ETH_ABCV43_qio",
+          "board": "v43",
+          "label": {
+            "de": "WLED Controller V43, ESP32, 5–24 V, Ethernet, Audio Reactive (Mikrofon oder Line-In)",
+            "en": "WLED Controller V43, ESP32, 5-24V, Ethernet, Audio Reactive (Mic. or Line-In)"
+          }
+        },
+        {
+          "env": "esp32dev_ETH_ABCV57_PSRAM2MB_8MB_qio",
+          "board": "v57",
+          "label": {
+            "de": "WLED Controller V57 mit iMOSFET-Schalter, ESP32 + 2 MB PSRAM, 5–24 V, Ethernet, Audio Reactive (Mikrofon oder Line-In)",
+            "en": "WLED Controller V57 incl. iMOSFET switch, ESP32 + 2MB PSRAM, 5-24V, Ethernet, Audio Reactive (Mic. or Line-In)"
           }
         }
       ]
