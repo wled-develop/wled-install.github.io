@@ -79,6 +79,20 @@ describe('data/nightly.json', () => {
       expect(boards, id).toEqual({ esp32dev_ETH_ABCV43_qio: 'v43', esp32dev_ETH_ABCV57_PSRAM2MB_8MB_qio: 'v57' });
     }
   });
+
+  it('board envs of the override files carry the board name of the catalog as WLED_PRODUCT_NAME', () => {
+    const r = validateNightly(JSON.parse(readFileSync('data/nightly.json', 'utf8')));
+    if (!r.ok) throw new Error(r.errors.join('\n'));
+    const names = new Map(catalog.boards.map((b) => [b.id, b.name]));
+    for (const b of r.value.builds) {
+      if (!b.override) continue;
+      const ini = readFileSync(b.override, 'utf8');
+      for (const e of b.envs.filter((x) => x.board)) {
+        const section = ini.split(/^\[/m).find((s) => s.startsWith(`env:${e.env}]`)) ?? '';
+        expect(section, `${b.id}: ${e.env}`).toContain(`'-D WLED_PRODUCT_NAME="${names.get(e.board!)}"'`);
+      }
+    }
+  });
 });
 
 describe('catalog cross checks', () => {
