@@ -65,6 +65,7 @@
     "partsNote": "Bootloader and partitions come from the same build as the firmware.",
     "wifiAfter": "Set up Wi-Fi after installation",
     "riskConfirm": "I understand: this version is not fully tested and may contain bugs.",
+    "riskRequired": "Required: installation and download stay locked until you confirm this.",
     "role": { "bootloader": "Bootloader", "partitions": "Partition table", "boot_app0": "boot_app0", "app": "Firmware" },
     "browser": {
       "none": "Installing via USB is not possible in this browser.",
