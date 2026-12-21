@@ -81,26 +81,33 @@ export function InstallPanel({ fw, support, onHelp, highlight }: InstallPanelPro
           {warnAfter}
         </p>
         <BrowserNote support={support} />
-        {risky && (
-          <div className="form-check">
-            <input
-              className="form-check-input"
-              type="checkbox"
-              id="risk"
-              checked={confirmed}
-              onChange={(e) => setConfirmedFor(e.target.checked ? fw.id : null)}
-            />
-            <label className="form-check-label small" htmlFor="risk">
-              {t('app.riskConfirm')}
-            </label>
-          </div>
-        )}
         <div className="form-check">
           <input className="form-check-input" type="checkbox" id="improv" checked={improv} onChange={(e) => setImprov(e.target.checked)} />
           <label className="form-check-label small" htmlFor="improv">
             {t('app.wifiAfter')}
           </label>
         </div>
+        {risky && (
+          <div className={`border rounded p-3 ${confirmed ? '' : 'border-warning bg-warning-subtle'}`} data-testid="risk-box">
+            <div className="form-check mb-0">
+              <input
+                className={`form-check-input ${confirmed ? '' : 'border-secondary'}`}
+                type="checkbox"
+                id="risk"
+                required
+                aria-describedby="risk-hint"
+                checked={confirmed}
+                onChange={(e) => setConfirmedFor(e.target.checked ? fw.id : null)}
+              />
+              <label className="form-check-label fw-bold" htmlFor="risk">
+                {t('app.riskConfirm')}
+              </label>
+              <div className="small mt-1" id="risk-hint">
+                {t('app.riskRequired')}
+              </div>
+            </div>
+          </div>
+        )}
         <div className="d-flex flex-wrap gap-2">
           <InstallButton manifest={manifestUrl} disabled={!canInstall} label={t('app.install')} />
           <button

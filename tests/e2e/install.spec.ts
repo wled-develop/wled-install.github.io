@@ -5,8 +5,8 @@ import { COUNTER_BOOT_SCRIPT } from '../../src/shared/counterBoot';
 
 const FIRMWARE_COUNT = Object.keys(index.firmwares).length;
 
-async function seriousA11y(page: Page) {
-  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+async function seriousA11y(page: Page, include = 'html') {
+  const axe = await new AxeBuilder({ page }).include(include).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   return axe.violations
     .filter((v) => v.impact === 'serious' || v.impact === 'critical')
     .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
@@ -67,6 +67,32 @@ test('chip path to a variant and ESP Web Tools is ready', async ({ page }) => {
   expect(await seriousA11y(page)).toEqual([]);
 });
 
+for (const lang of ['de', 'en'] as const) {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`required risk confirmation stands out and explains the locked buttons ${lang} ${theme} (INS-12)`, async ({ page }, info) => {
+      await page.addInitScript((t) => localStorage.setItem('wled-theme', t), theme);
+      await page.goto(`/?lang=${lang}&chip=ESP32-P4`);
+      await page.getByRole('button', { name: /Troy/ }).click();
+      await page.getByRole('button', { name: /^14\.5\.1/ }).click();
+      const box = page.getByTestId('risk-box');
+      const risk = box.getByRole('checkbox', { name: lang === 'de' ? /Ich habe verstanden/ : /I understand/ });
+      const download = page.getByRole('button', { name: lang === 'de' ? /Dateien herunterladen/ : /Download files/ });
+      const install = page.getByRole('button', { name: lang === 'de' ? 'Über USB installieren' : 'Install via USB' });
+      await expect(risk).toHaveAccessibleDescription(lang === 'de' ? /^Pflicht:/ : /^Required:/);
+      await expect(box.locator('label')).toHaveCSS('font-weight', '700');
+      await expect(download).toBeDisabled();
+      await expect(install).toBeDisabled();
+      expect(await seriousA11y(page, '[data-testid="risk-box"]')).toEqual([]);
+      await info.attach('locked', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+      await risk.check();
+      await expect(download).toBeEnabled();
+      await expect(install).toBeEnabled();
+      expect(await seriousA11y(page, '[data-testid="risk-box"]')).toEqual([]);
+      await info.attach('confirmed', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+    });
+  }
+}
+
 test('all versions tab and expert list', async ({ page }) => {
   await page.goto('/?lang=de#versions');
   await expect(page.getByText('Welche Version gibt es für welchen Chip?')).toBeVisible();
@@ -98,6 +124,18 @@ test('without Web Serial the install button is disabled, download stays (INS-17)
   await expect(page.getByText('Installation über USB ist in diesem Browser nicht möglich.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Über USB installieren' })).toBeDisabled();
   await expect(page.getByRole('button', { name: /Dateien herunterladen/ })).toBeEnabled();
+});
+
+test('without Web Serial the risk confirmation unlocks only the download (INS-12, INS-17)', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'serial', { get: () => undefined }));
+  await page.goto('/?lang=de&chip=ESP32-P4');
+  await page.getByRole('button', { name: /Troy/ }).click();
+  await page.getByRole('button', { name: /^14\.5\.1/ }).click();
+  const download = page.getByRole('button', { name: /Dateien herunterladen/ });
+  await expect(download).toBeDisabled();
+  await page.getByRole('checkbox', { name: /Ich habe verstanden/ }).check();
+  await expect(download).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Über USB installieren' })).toBeDisabled();
 });
 
 test('help list opens with chip-specific tips first (INS-15)', async ({ page }) => {

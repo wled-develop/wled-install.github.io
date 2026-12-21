@@ -65,6 +65,7 @@
     "partsNote": "Bootloader und Partitionen stammen aus demselben Build wie die Firmware.",
     "wifiAfter": "Nach der Installation WLAN einrichten",
     "riskConfirm": "Ich habe verstanden: Diese Version ist nicht final getestet und kann Fehler enthalten.",
+    "riskRequired": "Pflicht: Ohne diese Bestätigung bleiben Installation und Download gesperrt.",
     "role": { "bootloader": "Bootloader", "partitions": "Partitionstabelle", "boot_app0": "boot_app0", "app": "Firmware" },
     "browser": {
       "none": "Installation über USB ist in diesem Browser nicht möglich.",
