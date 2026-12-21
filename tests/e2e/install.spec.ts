@@ -32,7 +32,7 @@ test('ABC! board shows the recommended firmware', async ({ page }) => {
   await page.goto('/?lang=de');
   await page.getByRole('button', { name: /ABC! WLED Controller V57/ }).click();
   const panel = page.getByRole('region', { name: 'Über USB installieren' }).first();
-  await expect(panel.getByText('Empfohlen')).toBeVisible();
+  await expect(panel.getByText('Empfohlen', { exact: true })).toBeVisible();
   await expect(panel.getByRole('heading', { name: /16\.0\.1/ })).toBeVisible();
   // the MultiRelay build is its own variant, recognisable by its feature tag
   const multiRelay = page.getByRole('radio', { name: /16\.0\.1.*MultiRelay/ });
@@ -136,6 +136,59 @@ test('without Web Serial the risk confirmation unlocks only the download (INS-12
   await page.getByRole('checkbox', { name: /Ich habe verstanden/ }).check();
   await expect(download).toBeEnabled();
   await expect(page.getByRole('button', { name: 'Über USB installieren' })).toBeDisabled();
+});
+
+test('erase option explains both choices in English (INS-13)', async ({ page }) => {
+  await page.goto('/?lang=en&board=v43');
+  const erase = page.getByRole('checkbox', { name: 'Erase the whole flash first' });
+  await expect(erase).toHaveAccessibleDescription(/will be lost/);
+  await erase.uncheck();
+  await expect(erase).toHaveAccessibleDescription(/usually kept/);
+  expect(await seriousA11y(page)).toEqual([]);
+});
+
+// a silent fake port: ESP Web Tools finds no Improv and shows its plain dashboard; nothing is flashed
+test('erase option decides what the real ESP Web Tools dialog does (INS-13)', async ({ page }, info) => {
+  test.skip(info.project.name === 'mobile', 'on Android ESP Web Tools uses WebUSB instead of the faked serial port');
+  await page.addInitScript(() => {
+    const port = Object.assign(new EventTarget(), {
+      readable: null as ReadableStream | null,
+      writable: null as WritableStream | null,
+      getInfo: () => ({}),
+      setSignals: async () => {},
+      getSignals: async () => ({}),
+      async open() {
+        this.readable = new ReadableStream();
+        this.writable = new WritableStream();
+      },
+      async close() {
+        this.readable = this.writable = null;
+      },
+    });
+    Object.defineProperty(Navigator.prototype, 'serial', {
+      get: () => Object.assign(new EventTarget(), { requestPort: async () => port, getPorts: async () => [] }),
+    });
+  });
+  const dialog = page.locator('ewt-install-dialog');
+  const open = async () => {
+    await page.locator('esp-web-install-button').getByRole('button').click();
+    await dialog.getByText(/^Install WLED/).click({ timeout: 20_000 });
+  };
+  await page.goto('/?lang=de&board=v43');
+  const erase = page.getByRole('checkbox', { name: 'Flash vorher komplett löschen' });
+  await expect(erase).toBeChecked();
+  await expect(erase).toHaveAccessibleDescription(/gehen verloren/);
+  await open();
+  await expect(dialog.getByText('All data on the device will be erased.')).toBeVisible();
+
+  await page.reload();
+  await erase.uncheck();
+  await expect(erase).toHaveAccessibleDescription(/bleiben in der Regel erhalten/);
+  await open();
+  await expect(dialog.getByText(/Do you want to erase the device before installing/)).toBeVisible();
+  await dialog.getByText('Next', { exact: true }).click();
+  await expect(dialog.getByText(/Do you want to install/)).toBeVisible();
+  await expect(dialog.getByText('All data on the device will be erased.')).toHaveCount(0);
 });
 
 test('help list opens with chip-specific tips first (INS-15)', async ({ page }) => {

@@ -64,6 +64,9 @@
     "size": "Size",
     "partsNote": "Bootloader and partitions come from the same build as the firmware.",
     "wifiAfter": "Set up Wi-Fi after installation",
+    "erase": "Erase the whole flash first",
+    "eraseOn": "Settings, presets and Wi-Fi data on the controller will be lost. Recommended for new installations and when changing the variant.",
+    "eraseOff": "Settings, presets and Wi-Fi data are usually kept. Only for updates with the same variant. Leave \"Erase device\" unchecked in the installation dialog.",
     "riskConfirm": "I understand: this version is not fully tested and may contain bugs.",
     "riskRequired": "Required: installation and download stay locked until you confirm this.",
     "role": { "bootloader": "Bootloader", "partitions": "Partition table", "boot_app0": "boot_app0", "app": "Firmware" },
@@ -155,7 +158,7 @@
         "title": "Controller keeps restarting or stays dark",
         "items": [
           "Wrong variant? On ESP32-S3 check OPI or QSPI and the flash size (printed on the module, e.g. \"N16R8\" = 16 MB, OPI). Automatic detection helps.",
-          "Install again and choose \"Erase device\" in the dialog. Note: this removes the saved settings.",
+          "Install again and leave \"Erase the whole flash first\" checked. Note: this removes the saved settings.",
           "Check the power supply: too weak a supply causes restarts as soon as LEDs light up."
         ]
       },
@@ -165,6 +168,7 @@
         "title": "Wi-Fi setup does not appear",
         "items": [
           "Restart the controller and wait about 30 seconds.",
+          "After installing without erasing, the setup does not start by itself: choose \"Connect to Wi-Fi\" in the installation dialog.",
           "Alternatively connect to the Wi-Fi \"WLED-AP\" (password wled1234) and open 4.3.2.1 in the browser. Enter your own Wi-Fi there."
         ]
       },
@@ -173,8 +177,8 @@
         "chips": "all",
         "title": "Will my settings be kept?",
         "items": [
-          "With a normal update, yes. Only \"Erase device\" resets everything.",
-          "For ABC! controllers with the recommended firmware, the matching settings are already included in the firmware.",
+          "Only if \"Erase the whole flash first\" is unchecked before installing, and even then only usually: with the same variant and with \"Erase device\" left unchecked in the installation dialog. Otherwise everything is reset.",
+          "For ABC! controllers with the recommended firmware, the matching settings are already included in the firmware. They only apply if the flash is erased first; otherwise the old settings stay active.",
           "Tip: first download a configuration backup in WLED under Settings → Security & Updates."
         ]
       },

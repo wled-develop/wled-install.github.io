@@ -22,6 +22,7 @@ export function InstallPanel({ fw, support, onHelp, highlight }: InstallPanelPro
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
   const [improv, setImprov] = useState(true);
+  const [erase, setErase] = useState(true);
   // risk confirmation belongs to one firmware; choosing another one requires a new confirmation
   const [confirmedFor, setConfirmedFor] = useState<string | null>(null);
   const confirmed = confirmedFor === fw.id;
@@ -31,9 +32,9 @@ export function InstallPanel({ fw, support, onHelp, highlight }: InstallPanelPro
   // manifest generated in the browser and handed to ESP Web Tools as blob: URL (INS-78)
   const manifestUrl = useMemo(() => {
     const base = new URL(`${import.meta.env.BASE_URL}fw/${fw.id}/`, location.href).href;
-    const blob = new Blob([JSON.stringify(buildManifest(fw.info, { baseUrl: base, improv }))], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify(buildManifest(fw.info, { baseUrl: base, improv, erase }))], { type: 'application/json' });
     return URL.createObjectURL(blob);
-  }, [fw, improv]);
+  }, [fw, improv, erase]);
   useEffect(() => () => URL.revokeObjectURL(manifestUrl), [manifestUrl]);
 
   const canInstall = support !== 'none' && (!risky || confirmed);
@@ -86,6 +87,22 @@ export function InstallPanel({ fw, support, onHelp, highlight }: InstallPanelPro
           <label className="form-check-label small" htmlFor="improv">
             {t('app.wifiAfter')}
           </label>
+        </div>
+        <div className="form-check">
+          <input
+            className="form-check-input"
+            type="checkbox"
+            id="erase"
+            aria-describedby="erase-hint"
+            checked={erase}
+            onChange={(e) => setErase(e.target.checked)}
+          />
+          <label className="form-check-label small" htmlFor="erase">
+            {t('app.erase')}
+          </label>
+          <div className="small text-body-secondary" id="erase-hint" aria-live="polite">
+            {t(erase ? 'app.eraseOn' : 'app.eraseOff')}
+          </div>
         </div>
         {risky && (
           <div className={`border rounded p-3 ${confirmed ? '' : 'border-warning bg-warning-subtle'}`} data-testid="risk-box">
