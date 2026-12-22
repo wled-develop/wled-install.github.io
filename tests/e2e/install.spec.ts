@@ -185,9 +185,10 @@ test('erase option decides what the real ESP Web Tools dialog does (INS-13)', as
   await erase.uncheck();
   await expect(erase).toHaveAccessibleDescription(/bleiben in der Regel erhalten/);
   await open();
-  await expect(dialog.getByText(/Do you want to erase the device before installing/)).toBeVisible();
-  await dialog.getByText('Next', { exact: true }).click();
+  // no second question: straight to the confirmation, without erasing
   await expect(dialog.getByText(/Do you want to install/)).toBeVisible();
+  await expect(dialog.getByText(/erase the device/)).toHaveCount(0);
+  expect(await dialog.evaluate((d) => (d as unknown as { _installErase: boolean })._installErase)).toBe(false);
   await expect(dialog.getByText('All data on the device will be erased.')).toHaveCount(0);
 });
 

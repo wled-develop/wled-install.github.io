@@ -6,6 +6,7 @@ import type { Firmware } from '../../core/firmwareIndex';
 import { fmtDate, sourceOf, variantName } from '../data';
 import { legalTexts } from '../site';
 import { downloadZip } from '../download';
+import { skipEraseQuestion } from '../eraseQuestion';
 import type { UsbSupport } from '../support';
 import { BrowserNote } from './BrowserNote';
 import { ChannelBadge, FeatureTags } from './bits';
@@ -192,6 +193,7 @@ function InstallButton({ manifest, disabled, label }: { manifest: string; disabl
   useEffect(() => {
     if (disabled) return;
     let alive = true;
+    skipEraseQuestion();
     void import('esp-web-tools/dist/install-button.js').then(() => alive && setReady(true));
     return () => {
       alive = false;

@@ -66,7 +66,7 @@
     "wifiAfter": "Set up Wi-Fi after installation",
     "erase": "Erase the whole flash first",
     "eraseOn": "Settings, presets and Wi-Fi data on the controller will be lost. Recommended for new installations and when changing the variant.",
-    "eraseOff": "Settings, presets and Wi-Fi data are usually kept. Only for updates with the same variant. Leave \"Erase device\" unchecked in the installation dialog.",
+    "eraseOff": "Settings, presets and Wi-Fi data are usually kept. Only for updates with the same variant.",
     "riskConfirm": "I understand: this version is not fully tested and may contain bugs.",
     "riskRequired": "Required: installation and download stay locked until you confirm this.",
     "role": { "bootloader": "Bootloader", "partitions": "Partition table", "boot_app0": "boot_app0", "app": "Firmware" },
@@ -177,7 +177,7 @@
         "chips": "all",
         "title": "Will my settings be kept?",
         "items": [
-          "Only if \"Erase the whole flash first\" is unchecked before installing, and even then only usually: with the same variant and with \"Erase device\" left unchecked in the installation dialog. Otherwise everything is reset.",
+          "Only if \"Erase the whole flash first\" is unchecked before installing, and even then only usually and with the same variant. Otherwise everything is reset.",
           "For ABC! controllers with the recommended firmware, the matching settings are already included in the firmware. They only apply if the flash is erased first; otherwise the old settings stay active.",
           "Tip: first download a configuration backup in WLED under Settings → Security & Updates."
         ]
