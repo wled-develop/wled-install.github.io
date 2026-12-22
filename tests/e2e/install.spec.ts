@@ -73,7 +73,7 @@ for (const lang of ['de', 'en'] as const) {
       await page.addInitScript((t) => localStorage.setItem('wled-theme', t), theme);
       await page.goto(`/?lang=${lang}&chip=ESP32-P4`);
       await page.getByRole('button', { name: /Troy/ }).click();
-      await page.getByRole('button', { name: /^14\.5\.1/ }).click();
+      await page.getByRole('button', { name: /^14\.5\.1\s/ }).click();
       const box = page.getByTestId('risk-box');
       const risk = box.getByRole('checkbox', { name: lang === 'de' ? /Ich habe verstanden/ : /I understand/ });
       const download = page.getByRole('button', { name: lang === 'de' ? /Dateien herunterladen/ : /Download files/ });
@@ -130,7 +130,7 @@ test('without Web Serial the risk confirmation unlocks only the download (INS-12
   await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'serial', { get: () => undefined }));
   await page.goto('/?lang=de&chip=ESP32-P4');
   await page.getByRole('button', { name: /Troy/ }).click();
-  await page.getByRole('button', { name: /^14\.5\.1/ }).click();
+  await page.getByRole('button', { name: /^14\.5\.1\s/ }).click();
   const download = page.getByRole('button', { name: /Dateien herunterladen/ });
   await expect(download).toBeDisabled();
   await page.getByRole('checkbox', { name: /Ich habe verstanden/ }).check();
