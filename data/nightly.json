@@ -239,8 +239,8 @@
           "env": "esp32p4_16MB",
           "board": null,
           "label": {
-            "de": "ESP32-P4 (16 MB Flash, z. B. Waveshare ESP32-P4-NANO, nur WLAN, noch kein Ethernet, SEHR EXPERIMENTELL)",
-            "en": "ESP32-P4 (16MB Flash, e.g. Waveshare ESP32-P4-NANO, Wi-Fi only, no Ethernet yet, HIGHLY EXPERIMENTAL)"
+            "de": "ESP32-P4 (16 MB Flash, z. B. Waveshare ESP32-P4-NANO, nur WLAN (C6-Funkchip braucht aktuelle Firmware), noch kein Ethernet, SEHR EXPERIMENTELL)",
+            "en": "ESP32-P4 (16MB Flash, e.g. Waveshare ESP32-P4-NANO, Wi-Fi only (C6 radio chip needs up-to-date firmware), no Ethernet yet, HIGHLY EXPERIMENTAL)"
           }
         }
       ]
