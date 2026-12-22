@@ -16,7 +16,7 @@ export interface ManifestOptions {
   improv?: boolean;
   /**
    * Erase the whole flash before writing (default, as always). ESP Web Tools has no "never erase":
-   * new_install_prompt_erase=false erases without asking, true asks with an unchecked "Erase device" box (INS-13).
+   * new_install_prompt_erase=false erases without asking, true asks. The page answers that question itself (src/app/eraseQuestion.ts, INS-13).
    */
   erase?: boolean;
   /** shown in the ESP Web Tools dialog; default "WLED (<chip>[, <product>])" */

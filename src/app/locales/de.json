@@ -66,7 +66,7 @@
     "wifiAfter": "Nach der Installation WLAN einrichten",
     "erase": "Flash vorher komplett löschen",
     "eraseOn": "Einstellungen, Presets und WLAN-Daten auf dem Controller gehen verloren. Empfohlen für Neuinstallationen und beim Wechsel der Variante.",
-    "eraseOff": "Einstellungen, Presets und WLAN-Daten bleiben in der Regel erhalten. Nur für Updates mit derselben Variante. Im Installationsdialog „Erase device“ nicht ankreuzen.",
+    "eraseOff": "Einstellungen, Presets und WLAN-Daten bleiben in der Regel erhalten. Nur für Updates mit derselben Variante.",
     "riskConfirm": "Ich habe verstanden: Diese Version ist nicht final getestet und kann Fehler enthalten.",
     "riskRequired": "Pflicht: Ohne diese Bestätigung bleiben Installation und Download gesperrt.",
     "role": { "bootloader": "Bootloader", "partitions": "Partitionstabelle", "boot_app0": "boot_app0", "app": "Firmware" },
@@ -177,7 +177,7 @@
         "chips": "all",
         "title": "Bleiben meine Einstellungen erhalten?",
         "items": [
-          "Nur, wenn vor der Installation „Flash vorher komplett löschen“ abgewählt ist, und auch dann nur in der Regel: bei derselben Variante und ohne Häkchen bei „Erase device“ im Installationsdialog. Sonst wird alles zurückgesetzt.",
+          "Nur, wenn vor der Installation „Flash vorher komplett löschen“ abgewählt ist, und auch dann nur in der Regel und bei derselben Variante. Sonst wird alles zurückgesetzt.",
           "Bei ABC!-Controllern mit empfohlener Firmware sind die passenden Einstellungen bereits in der Firmware enthalten. Sie gelten nur, wenn vorher gelöscht wird; sonst bleiben die alten Einstellungen aktiv.",
           "Tipp: Vorher in WLED unter Einstellungen → Sicherheit & Updates eine Sicherung der Konfiguration herunterladen."
         ]
