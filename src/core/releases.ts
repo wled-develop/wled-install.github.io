@@ -1,7 +1,7 @@
 import type { Catalog } from './catalog';
 import type { BuildInfo } from './firmware/buildInfo';
 import { matchWatch, parseAutoRelease } from './autoRelease';
-import { nightlyTag, packagePath, type NightlyBuild, type NightlyConfig, type ReleaseWatch } from './nightly';
+import { nightlyPath, nightlyTag, packagePath, type NightlyBuild, type NightlyConfig, type ReleaseWatch } from './nightly';
 
 /**
  * GitHub releases as firmware store (E5). Every catalog release and every nightly build has one
@@ -52,7 +52,10 @@ const norm = (v: string) => v.replace(/[^\w.-]+/g, '_');
  */
 export function checkTarget(target: ReleaseTarget, info: BuildInfo, catalog: Catalog, nightly?: NightlyConfig): TargetCheck {
   const errors: string[] = [];
-  const path = packagePath(target.line.id, info.version, info.release_name);
+  const path =
+    target.kind === 'nightly'
+      ? nightlyPath(target.build, info.version, info.release_name)
+      : packagePath(target.line.id, info.version, info.release_name);
   // built by the release watcher from the tag: env and tag must belong to a watcher of this line
   const watched = nightly ? matchWatch(nightly, target.line.id, info) : null;
   if (target.kind === 'auto') {

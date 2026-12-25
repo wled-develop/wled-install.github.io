@@ -116,13 +116,22 @@ export function validateNightly(data: unknown): { ok: true; value: NightlyConfig
 
 export const nightlyTag = (b: Pick<NightlyBuild, 'id'>) => `${b.id}-nightly`;
 
-/** Folder of a package below the firmware root; same rule for every channel. */
+/** Folder of a package below the firmware root (stable releases; nightly builds: nightlyPath). */
 export function packagePath(line: string, version: string, releaseName: string): string {
   return `${line}/${version.replace(/[^\w.-]+/g, '_')}/${releaseName}`;
 }
 
+/**
+ * Folder of a nightly package. The build id is part of the version folder: when upstream publishes a
+ * release, the branch carries the same version until the next bump (16_x was "16.1.0" on the day v16.1.0
+ * came out), and both builds use the same release names.
+ */
+export function nightlyPath(b: Pick<NightlyBuild, 'id' | 'line'>, version: string, releaseName: string): string {
+  return packagePath(b.line, `${version}-${b.id}`, releaseName);
+}
+
 export interface PackageRef {
-  /** path below the firmware root: <line>/<version>/<release_name> */
+  /** path below the firmware root: <line>/<version>/<release_name>, nightly: see nightlyPath() */
   path: string;
   info: BuildInfo;
 }

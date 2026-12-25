@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BuildInfo } from '../../src/core/firmware/buildInfo';
-import { nightlyEntries, packagePath, validateNightly, type NightlyConfig, type PackageRef } from '../../src/core/nightly';
+import { nightlyEntries, nightlyPath, packagePath, validateNightly, type NightlyConfig, type PackageRef } from '../../src/core/nightly';
 
 const config: NightlyConfig = {
   schema: 1,
@@ -74,5 +74,9 @@ describe('validateNightly', () => {
 describe('packagePath', () => {
   it('replaces characters that are not allowed in folder names', () => {
     expect(packagePath('sr', '0.13.0 beta 3', 'X')).toBe('sr/0.13.0_beta_3/X');
+  });
+
+  it('keeps nightly packages apart from a release of the same version', () => {
+    expect(nightlyPath(config.builds[0]!, '16.1.0', 'ESP32')).toBe('wled/16.1.0-wled-16x/ESP32');
   });
 });
