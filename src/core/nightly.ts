@@ -150,16 +150,17 @@ const newer = (a: BuildInfo, b: BuildInfo) => (a.built_at ?? '') > (b.built_at ?
 /**
  * Catalog entries of the nightly builds. A package belongs to a build if it lies below the build's
  * line and its build-info.json names the env and the branch. If several match (left-overs), the
- * newest wins; the others stay unused and build-index reports them.
+ * newest wins; the others stay unused and build-index reports them. `listed` are the firmware ids of
+ * catalog.json: such a package is never a nightly, even if it was built locally on the same branch.
  */
-export function nightlyEntries(config: NightlyConfig, packages: PackageRef[]): NightlyEntries {
+export function nightlyEntries(config: NightlyConfig, packages: PackageRef[], listed: ReadonlySet<string> = new Set()): NightlyEntries {
   const out: NightlyEntries = { releases: [], firmwares: [], used: new Set(), missing: [] };
   for (const b of config.builds) {
     const release = nightlyTag(b);
     const found: PackageRef[] = [];
     for (const e of b.envs) {
       const match = packages
-        .filter((p) => p.path.startsWith(`${b.line}/`) && p.info.env === e.env && p.info.branch === b.ref)
+        .filter((p) => !listed.has(p.path) && p.path.startsWith(`${b.line}/`) && p.info.env === e.env && p.info.branch === b.ref)
         .reduce<PackageRef | undefined>((best, p) => (!best || newer(p.info, best.info) ? p : best), undefined);
       if (!match) {
         out.missing.push(`${release}: ${e.env}`);

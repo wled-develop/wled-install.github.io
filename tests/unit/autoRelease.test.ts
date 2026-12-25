@@ -225,6 +225,6 @@ describe('nightly built on the commit of a release (v16.1.0 = 16_x on 2026-12-25
   });
 
   it('is not accepted as a release build', () => {
-    expect(check('wled-16.1.0-stable', nightlyInfo).errors.join()).toMatch(/nicht vom Release-Wächter/);
+    expect(check('wled-16.1.0-stable', nightlyInfo).errors.join()).toMatch(/nicht vom Release-Wächter.*Branch "16_x"/);
   });
 });

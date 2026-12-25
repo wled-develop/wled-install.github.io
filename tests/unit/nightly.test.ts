@@ -47,6 +47,13 @@ describe('nightlyEntries', () => {
     expect(r.missing).toEqual(['wled-16x-nightly: lolin_s2_mini']);
   });
 
+  it('never takes a package listed in catalog.json, even a newer one of the same env and branch', () => {
+    const nightly = pkg('wled', 'esp32_v57', '16.1.0-wled-16x', '2026-12-25T09:00:00Z');
+    const local = pkg('wled', 'esp32_v57', '16.1.0', '2026-12-25T12:00:00Z');
+    const r = nightlyEntries(config, [nightly, local], new Set([local.path]));
+    expect(r.firmwares.map((f) => f.id)).toEqual([nightly.path]);
+  });
+
   it('creates no release when nothing was built', () => {
     expect(nightlyEntries(config, []).releases).toEqual([]);
   });
@@ -78,5 +85,6 @@ describe('packagePath', () => {
 
   it('keeps nightly packages apart from a release of the same version', () => {
     expect(nightlyPath(config.builds[0]!, '16.1.0', 'ESP32')).toBe('wled/16.1.0-wled-16x/ESP32');
+    expect(nightlyPath({ id: 'wled-main', line: 'wled' }, '16.1.0', 'ESP32')).toBe('wled/16.1.0-wled-main/ESP32');
   });
 });

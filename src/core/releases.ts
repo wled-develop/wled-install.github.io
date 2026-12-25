@@ -62,7 +62,7 @@ export function checkTarget(target: ReleaseTarget, info: BuildInfo, catalog: Cat
     if (info.version !== target.version) errors.push(`Version ${info.version} passt nicht zu Release "${target.tag}"`);
     else if (!watched || watched.watch.id !== target.watch.id)
       errors.push(
-        `nicht vom Release-Wächter "${target.watch.id}" gebaut (Tag ${info.tag ?? 'fehlt'}, Env ${info.env ?? 'fehlt'}; siehe data/nightly.json "releases")`,
+        `nicht vom Release-Wächter "${target.watch.id}" gebaut (Tag ${info.tag ?? 'fehlt'}, Env ${info.env ?? 'fehlt'}${info.branch ? `, gebaut aus Branch "${info.branch}" statt aus dem Tag` : ''}; siehe data/nightly.json "releases")`,
       );
     return { path, errors };
   }
