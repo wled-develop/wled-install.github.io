@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T13:08:37.935Z",
+ "generated": "2026-12-25T14:53:34.402Z",
  "firmwares": {
   "troy/14.5.1/WLED_MM_esp32p4_8MB_ABCVP4-SHIELD-V1": {
    "schema": 1,
@@ -116,7 +116,7 @@
    "branch": null,
    "tag": "v16.1.0",
    "commit": "3104d5cc867b157d5836928af32085ca66786e32",
-   "built_at": "2026-12-25T12:58:38.667Z",
+   "built_at": "2026-12-25T14:30:58.310Z",
    "chip": "ESP32",
    "flash": {
     "size_mb": 4,
@@ -156,8 +156,8 @@
      "role": "app",
      "file": "firmware.bin",
      "offset": 65536,
-     "size": 1301168,
-     "sha256": "cf362627842ab998a356b238b71ec7c81d6651e97d73c0d416779ce55d6cc6d6"
+     "size": 1300992,
+     "sha256": "c8691b8f9c25d87bcd87f2db7f0d1b1923d0182db150273797714f16c266189d"
     }
    ]
   },
@@ -172,7 +172,7 @@
    "branch": null,
    "tag": "v16.1.0",
    "commit": "3104d5cc867b157d5836928af32085ca66786e32",
-   "built_at": "2026-12-25T12:58:38.797Z",
+   "built_at": "2026-12-25T14:52:10.472Z",
    "chip": "ESP32",
    "flash": {
     "size_mb": 4,
@@ -213,8 +213,8 @@
      "role": "app",
      "file": "firmware.bin",
      "offset": 65536,
-     "size": 1310848,
-     "sha256": "8e09f25265f16eb33dede182771054cb870aaf5494da01058371a3968ddae95b"
+     "size": 1310592,
+     "sha256": "da329bcf87d8996856419a8b8f5dfcc6ae7cba5f6bdee23e62533f91a890eb74"
     }
    ]
   },
@@ -229,7 +229,7 @@
    "branch": null,
    "tag": "v16.1.0",
    "commit": "3104d5cc867b157d5836928af32085ca66786e32",
-   "built_at": "2026-12-25T12:59:20.619Z",
+   "built_at": "2026-12-25T14:30:57.475Z",
    "chip": "ESP32",
    "flash": {
     "size_mb": 4,
@@ -270,8 +270,8 @@
      "role": "app",
      "file": "firmware.bin",
      "offset": 65536,
-     "size": 1305456,
-     "sha256": "ae9bc07981c1fac7642839f3c90bf631223b9969260412a41aae8429e9d713fe"
+     "size": 1305296,
+     "sha256": "79c93b3216a5a7810e5b9f8625d202579b1b229f3fde4c7b37b0854b51840bcb"
     }
    ]
   },
@@ -280,13 +280,13 @@
    "source": "pio",
    "env": "esp32dev_ETH_ABCV57_PSRAM2MB_8MB_qio",
    "release_name": "ESP32_audioreactive_ABCV57_PSRAM2MB_8MB_qio",
-   "product_name": null,
+   "product_name": "ABC! WLED Controller V57",
    "version": "16.1.0",
    "repo": "wled/WLED",
    "branch": null,
    "tag": "v16.1.0",
    "commit": "3104d5cc867b157d5836928af32085ca66786e32",
-   "built_at": "2026-12-25T12:58:38.877Z",
+   "built_at": "2026-12-25T14:51:53.253Z",
    "chip": "ESP32",
    "flash": {
     "size_mb": 8,
@@ -327,8 +327,8 @@
      "role": "app",
      "file": "firmware.bin",
      "offset": 65536,
-     "size": 1305856,
-     "sha256": "bdabf1eaa96ecba8e00975b47f96724e164e938fe36e77ab296231d41ac05df7"
+     "size": 1305632,
+     "sha256": "e9b345f826b5286cdeced23b481cb3c061cfd705e66b1be820979d947cbc2110"
     }
    ]
   },
@@ -337,13 +337,13 @@
    "source": "pio",
    "env": "esp32dev_ETH_ABCV57_PSRAM2MB_MRU_8MB_qio",
    "release_name": "ESP32_audioreactive_ABCV57_PSRAM2MB_MRU_8MB_qio",
-   "product_name": null,
+   "product_name": "ABC! WLED Controller V57",
    "version": "16.1.0",
    "repo": "wled/WLED",
    "branch": null,
    "tag": "v16.1.0",
    "commit": "3104d5cc867b157d5836928af32085ca66786e32",
-   "built_at": "2026-12-25T12:58:41.243Z",
+   "built_at": "2026-12-25T14:52:12.288Z",
    "chip": "ESP32",
    "flash": {
     "size_mb": 8,
@@ -355,7 +355,8 @@
    "psram": true,
    "features": [
     "audioreactive",
-    "ethernet"
+    "ethernet",
+    "multi_relay"
    ],
    "app_offset": 65536,
    "parts": [
@@ -384,8 +385,8 @@
      "role": "app",
      "file": "firmware.bin",
      "offset": 65536,
-     "size": 1314432,
-     "sha256": "e53aaff2095c51626662d4770cff5075223a7b3cb76e748385df57d83b6c3c41"
+     "size": 1314208,
+     "sha256": "5332ce1b8d84c2ced7cd84bb367992f0a8afbfd043db991248466291a5ac9f17"
     }
    ]
   },
