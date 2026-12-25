@@ -24,6 +24,19 @@ describe('assemblePackage', () => {
     expect(r.warnings).toEqual([]);
   });
 
+  it('names the checkout as source, not the update repository WLED_REPO of the firmware', () => {
+    const metadata = meta(
+      [...V43_DEFINES.filter(([k]) => k !== 'WLED_REPO'), ['WLED_REPO', 'wled-install/WLED']],
+      v43Input().metadata.flashImages.map((i) => [i.offset, i.path]),
+    );
+    const commit = '0123456789abcdef0123456789abcdef01234567';
+    const repo = (git?: Parameters<typeof assemblePackage>[0]['git']) =>
+      assemblePackage(v43Input({ metadata, ...(git ? { git } : {}) })).info.repo;
+    expect(repo({ repo: 'wled/WLED', tag: 'v16.1.0', commit })).toBe('wled/WLED');
+    expect(repo({ repo: null, commit })).toBeNull(); // the page then names the repository of the line
+    expect(repo(undefined)).toBe('wled-install/WLED');
+  });
+
   it('does not depend on the order or names of the flash images', () => {
     const odd = v43Input({
       metadata: meta(V43_DEFINES, [

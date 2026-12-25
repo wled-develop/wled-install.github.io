@@ -40,8 +40,8 @@ function wledVersion(): string {
   return v;
 }
 
-function gitInfo(): { branch: string | null; tag: string | null; commit: string | null } {
-  if (!existsSync(join(wledDir, '.git'))) return { branch: null, tag: null, commit: null };
+function gitInfo(): { repo: string | null; branch: string | null; tag: string | null; commit: string | null } {
+  if (!existsSync(join(wledDir, '.git'))) return { repo: null, branch: null, tag: null, commit: null };
   const git = (...a: string[]) => {
     try {
       return execFileSync('git', a, { cwd: wledDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
@@ -52,7 +52,8 @@ function gitInfo(): { branch: string | null; tag: string | null; commit: string 
   const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
   // release builds check out a tag (detached HEAD): record it, the release watcher matches on it (INS-80)
   const tag = git('describe', '--tags', '--exact-match', 'HEAD');
-  return { branch: branch === 'HEAD' ? null : branch, tag, commit: git('rev-parse', 'HEAD') };
+  const repo = /github\.com[/:]([^/]+\/[^/]+?)(?:\.git)?\/?$/.exec(git('remote', 'get-url', 'origin') ?? '')?.[1] ?? null;
+  return { repo, branch: branch === 'HEAD' ? null : branch, tag, commit: git('rev-parse', 'HEAD') };
 }
 
 let failed = 0;

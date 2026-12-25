@@ -27,7 +27,8 @@ export interface PackageInput {
   /** "version" from the WLED tree's package.json */
   version: string;
   builtAt: string;
-  git?: { branch?: string | null; tag?: string | null; commit?: string | null };
+  /** checkout the firmware was built from; repo = owner/name on GitHub */
+  git?: { repo?: string | null; branch?: string | null; tag?: string | null; commit?: string | null };
   sha256: (data: Uint8Array) => string;
 }
 
@@ -140,7 +141,9 @@ export function assemblePackage(input: PackageInput): PackageResult {
     release_name: releaseName,
     product_name: defineText(m.defines, 'WLED_PRODUCT_NAME'),
     version: input.version,
-    repo: defineText(m.defines, 'WLED_REPO'),
+    // the page links repo + tag/commit as source. WLED_REPO only says where the device looks for updates and may
+    // be another repository without this tag (ABC! builds), so it counts only if the checkout is unknown
+    repo: input.git?.commit ? (input.git.repo ?? null) : defineText(m.defines, 'WLED_REPO'),
     branch: input.git?.branch ?? null,
     ...(input.git?.tag ? { tag: input.git.tag } : {}),
     commit: input.git?.commit ?? null,
