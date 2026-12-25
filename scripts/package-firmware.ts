@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { assemblePackage, PackageError } from '../src/core/firmware/package';
+import { assemblePackage, githubRepo, PackageError } from '../src/core/firmware/package';
 import { assetName, zipPackage } from '../src/core/firmware/packageZip';
 import { parseEnvMetadata } from '../src/core/firmware/pioMetadata';
 
@@ -52,7 +52,7 @@ function gitInfo(): { repo: string | null; branch: string | null; tag: string | 
   const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
   // release builds check out a tag (detached HEAD): record it, the release watcher matches on it (INS-80)
   const tag = git('describe', '--tags', '--exact-match', 'HEAD');
-  const repo = /github\.com[/:]([^/]+\/[^/]+?)(?:\.git)?\/?$/.exec(git('remote', 'get-url', 'origin') ?? '')?.[1] ?? null;
+  const repo = githubRepo(git('remote', 'get-url', 'origin'));
   return { repo, branch: branch === 'HEAD' ? null : branch, tag, commit: git('rev-parse', 'HEAD') };
 }
 

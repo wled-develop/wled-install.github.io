@@ -10,13 +10,18 @@ import {
   parsePartitionTable,
   type Chip,
 } from './espImage';
-import { defineText, featuresFromDefines, type PioEnvMetadata } from './pioMetadata';
+import { defineText, featuresOf, type PioEnvMetadata } from './pioMetadata';
 
 /**
  * Assemble a firmware package from a PlatformIO build (INS-71/72/79).
  * Pure function: all file contents are passed in, so it is testable without PlatformIO.
  * Roles of the flash images are detected from their content, not from file names.
  */
+
+/** owner/name of a GitHub remote URL (https or ssh), null for anything else */
+export function githubRepo(remoteUrl: string | null): string | null {
+  return /^(?:https:\/\/(?:[^@/]+@)?|ssh:\/\/git@|git@)github\.com[/:]([^/\s]+\/[^/\s]+?)(?:\.git)?\/?$/.exec(remoteUrl ?? '')?.[1] ?? null;
+}
 
 export interface PackageInput {
   metadata: PioEnvMetadata;
@@ -152,7 +157,7 @@ export function assemblePackage(input: PackageInput): PackageResult {
     flash: { size_mb: appHeader.flashSizeMb, min_mb: minMb, mode: appHeader.flashMode, freq: appHeader.flashFreq },
     idf: defineText(m.defines, 'IDF_VER'),
     psram: m.defines.has('BOARD_HAS_PSRAM'),
-    features: featuresFromDefines(m.defines),
+    features: featuresOf(m),
     app_offset: appAt,
     parts: parts
       .sort((a, b) => a.offset - b.offset)
